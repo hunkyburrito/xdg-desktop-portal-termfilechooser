@@ -491,7 +491,7 @@ static void set_last_dir(char *encoded_selection)
 }
 
 static void set_current_folder(enum Mode *mode, char **default_dir,
-                               char **current_folder)
+                               char **current_folder, int access_mode)
 {
     switch (*mode) {
         case MODE_SUGGESTED_DIR:
@@ -516,7 +516,7 @@ static void set_current_folder(enum Mode *mode, char **default_dir,
         } else {
             logprint(WARN, "filechooser: could not set current_folder");
         }
-    } else if (access(*current_folder, F_OK)) {
+    } else if (access(*current_folder, access_mode)) {
         if (*mode != MODE_DEFAULT_DIR && *default_dir != NULL) {
             free(*current_folder);
             *current_folder = strdup(*default_dir);
@@ -906,7 +906,7 @@ static int method_open_file(sd_bus_message *msg, void *data,
     struct xdptf_state *state = data;
 
     set_current_folder(&state->config->modes->open_mode,
-                       &state->config->default_dir, &current_folder);
+                       &state->config->default_dir, &current_folder, F_OK);
 
     char *escaped_path = escape_path(current_folder);
     free(current_folder);
@@ -999,8 +999,16 @@ static int method_save_file(sd_bus_message *msg, void *data,
 
     struct xdptf_state *state = data;
 
+    // the placeholder file can only be created in a writable folder
+    int access_mode =
+        state->config->create_help_file == 1 ? (W_OK | X_OK) : F_OK;
     set_current_folder(&state->config->modes->save_mode,
-                       &state->config->default_dir, &current_folder);
+                       &state->config->default_dir, &current_folder,
+                       access_mode);
+    if (current_folder == NULL) {
+        logprint(ERROR, "filechooser: no accessible save folder");
+        return -1;
+    }
 
     if (current_name == NULL || *current_name == '\0') {
         current_name = "termfilechooser.tmp";
