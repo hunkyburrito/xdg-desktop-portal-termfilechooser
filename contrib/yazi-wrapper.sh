@@ -23,16 +23,16 @@ cmd="yazi"
 run_command() {
     if [ "$save" = "1" ]; then
         # save a file
-        set -- "$@" $cmd --chooser-file="$out" "$path"
+        set -- "$@" $cmd --chooser-file=path:"$out" "$path"
     elif [ "$directory" = "1" ]; then
         # upload files from a directory
-        set -- "$@" $cmd --chooser-file="$out" --cwd-file="$out"".1" "$path"
+        set -- "$@" $cmd --chooser-file=path:"$out" --cwd-file=path:"$out"".1" "$path"
     elif [ "$multiple" = "1" ]; then
         # upload multiple files
-        set -- "$@" $cmd --chooser-file="$out" "$path"
+        set -- "$@" $cmd --chooser-file=path:"$out" "$path"
     else
         # upload only 1 file
-        set -- "$@" $cmd --chooser-file="$out" "$path"
+        set -- "$@" $cmd --chooser-file=path:"$out" "$path"
     fi
 
     "$@" # this runs the whole command: $TERMCMD $cmd $@
