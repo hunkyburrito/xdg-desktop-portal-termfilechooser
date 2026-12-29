@@ -1,5 +1,5 @@
-#include "logger.h"
-#include "xdptf.h"
+#include "core/xdptf.h"
+#include "util/logger.h"
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
