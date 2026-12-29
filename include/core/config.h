@@ -1,7 +1,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#include "logger.h"
+#include "util/logger.h"
 
 struct env_var {
     char *name;

@@ -9,7 +9,7 @@
 #include <basu/sd-bus.h>
 #endif
 
-#include "config.h"
+#include "core/config.h"
 #include <stddef.h>
 
 struct xdptf_state {

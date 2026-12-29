@@ -1,5 +1,5 @@
-#include "config.h"
-#include "logger.h"
+#include "core/config.h"
+#include "util/logger.h"
 #include <ctype.h>
 #include <ini.h>
 #include <stdbool.h>

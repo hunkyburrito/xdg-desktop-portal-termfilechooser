@@ -48,11 +48,11 @@ add_project_arguments('-DHAVE_' + sdbus.name().to_upper() + '=1', language: 'c')
 
 xdptf_files = files(
     'src/core/config.c',
-    'src/core/logger.c',
+    'src/core/filechooser.c',
     'src/core/main.c',
     'src/core/request.c',
-    'src/filechooser/filechooser.c',
-    'src/filechooser/uri.c',
+    'src/util/logger.c',
+    'src/util/uri.c',
 )
 
 executable(

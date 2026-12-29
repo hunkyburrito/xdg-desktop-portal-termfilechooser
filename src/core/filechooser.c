@@ -1,8 +1,8 @@
 #define _DEFAULT_SOURCE
-#include "config.h"
-#include "logger.h"
-#include "uri.h"
-#include "xdptf.h"
+#include "core/config.h"
+#include "core/xdptf.h"
+#include "util/logger.h"
+#include "util/uri.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
